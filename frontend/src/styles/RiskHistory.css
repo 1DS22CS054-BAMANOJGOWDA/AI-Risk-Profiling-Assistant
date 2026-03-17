@@ -1,0 +1,637 @@
+/* Risk History Container */
+.risk-history-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Page Header */
+.page-header {
+  margin-bottom: 32px;
+  padding: 0 4px;
+}
+
+.page-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-title::before {
+  content: "📊";
+  font-size: 40px;
+  display: inline-block;
+}
+
+.page-subtitle {
+  font-size: 16px;
+  color: #64748b;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Table Card */
+.table-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  padding: 8px;
+}
+
+.table-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12), 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Table Wrapper */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Risk History Table */
+.risk-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: white;
+}
+
+.risk-history-table thead {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border-bottom: 2px solid #0f172a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.risk-history-table th {
+  padding: 18px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: white;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+/* Table Rows - Alternating Colors */
+.risk-history-table tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.risk-history-table tbody tr.even-row {
+  background: #ffffff;
+}
+
+.risk-history-table tbody tr.odd-row {
+  background: #f8fafc;
+}
+
+.risk-history-table tbody tr:hover {
+  background: #f0f9fe;
+  box-shadow: inset 0 0 0 1px #cffafe;
+}
+
+/* Table Cells */
+.risk-history-table td {
+  padding: 16px;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+  font-weight: 500;
+}
+
+/* Cell Specific Styling */
+.cell-id {
+  font-weight: 600;
+}
+
+.id-badge {
+  display: inline-block;
+  background: #f1f5f9;
+  color: #1e293b;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #e2e8f0;
+}
+
+.gender-badge {
+  display: inline-block;
+  background: #f0f9fe;
+  color: #0284c7;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #bae6fd;
+}
+
+.yes-no-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.yes-no-badge.yes {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.yes-no-badge.no {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #d1fae5;
+}
+
+.yes-no-badge:hover {
+  transform: scale(1.05);
+}
+
+.cell-score {
+  font-weight: 600;
+}
+
+.score-value {
+  display: inline-block;
+  background: linear-gradient(135deg, #e0f2fe 0%, #e0e7ff 100%);
+  color: #0c4a6e;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  min-width: 45px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.score-value:hover {
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+  transform: scale(1.05);
+}
+
+.risk-badge {
+  display: inline-block;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: capitalize;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  min-width: 85px;
+  transition: all 0.2s ease;
+}
+
+.risk-badge:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: scale(1.08);
+}
+
+/* Risk Level Specific Colors */
+.risk-badge.low {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+}
+
+.risk-badge.low:hover {
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.5);
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.risk-badge.medium {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+}
+
+.risk-badge.medium:hover {
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.5);
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+}
+
+.risk-badge.high {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+}
+
+.risk-badge.high:hover {
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.5);
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+}
+
+.cell-date {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* PDF Download Button */
+.pdf-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  white-space: nowrap;
+}
+
+.pdf-download-btn:hover {
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+}
+
+.pdf-download-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design - Tablets */
+@media (max-width: 1024px) {
+  .risk-history-container {
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .page-title {
+    font-size: 28px;
+  }
+
+  .risk-history-table {
+    font-size: 13px;
+  }
+
+  .risk-history-table th {
+    padding: 14px 12px;
+    font-size: 12px;
+  }
+
+  .risk-history-table td {
+    padding: 12px;
+  }
+}
+
+/* Responsive Design - Mobile */
+@media (max-width: 768px) {
+  .risk-history-container {
+    gap: 16px;
+    padding: 12px;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+  }
+
+  .risk-history-table {
+    font-size: 12px;
+  }
+
+  .risk-history-table th {
+    padding: 12px 8px;
+    font-size: 11px;
+  }
+
+  .risk-history-table td {
+    padding: 10px 8px;
+    max-width: 100px;
+  }
+
+  .risk-badge {
+    min-width: 70px;
+    padding: 6px 10px;
+  }
+
+  .pdf-download-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .score-value {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .yes-no-badge {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+
+/* Responsive Design - Small Mobile */
+@media (max-width: 480px) {
+  .risk-history-container {
+    gap: 12px;
+    padding: 8px;
+    max-width: 100%;
+  }
+
+  .page-title {
+    font-size: 20px;
+  }
+
+  .page-title::before {
+    font-size: 24px;
+    margin-right: 4px;
+  }
+
+  .page-subtitle {
+    font-size: 12px;
+  }
+
+  .table-card {
+    padding: 0;
+    overflow-x: scroll;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .risk-history-table {
+    font-size: 11px;
+    min-width: 600px;
+  }
+
+  .risk-history-table th {
+    padding: 10px 6px;
+    font-size: 10px;
+  }
+
+  .risk-history-table td {
+    padding: 8px 6px;
+    max-width: 80px;
+  }
+
+  .pdf-download-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}
+
+/* Loading State */
+.loading-state {
+  padding: 60px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.loading-state p {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Empty State */
+.empty-state {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 56px;
+  margin: 0 0 16px 0;
+  display: block;
+}
+
+.empty-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+}
+
+.empty-subtext {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Table Footer */
+.table-footer {
+  padding: 16px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.record-count {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+  font-weight: 500;
+}
+
+.record-count strong {
+  color: #0ea5e9;
+  font-weight: 700;
+}
+
+/* Responsive Design - Large Screens */
+@media (min-width: 1200px) {
+  .risk-history-table td {
+    max-width: none;
+  }
+}
+
+/* Responsive Design - Tablets */
+@media (max-width: 1024px) {
+  .risk-history-container {
+    gap: 24px;
+  }
+
+  .risk-history-table th {
+    padding: 14px 12px;
+    font-size: 13px;
+  }
+
+  .risk-history-table td {
+    padding: 14px 12px;
+    font-size: 13px;
+  }
+
+  .page-title {
+    font-size: 32px;
+  }
+
+  .page-title::before {
+    font-size: 36px;
+  }
+}
+
+/* Responsive Design - Mobile */
+@media (max-width: 768px) {
+  .risk-history-container {
+    gap: 16px;
+    padding: 0 12px;
+  }
+
+  .page-title {
+    font-size: 26px;
+  }
+
+  .page-title::before {
+    font-size: 30px;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+  }
+
+  .table-card {
+    padding: 6px;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .risk-history-table {
+    font-size: 12px;
+    min-width: 900px;
+  }
+
+  .risk-history-table th {
+    padding: 12px 10px;
+    font-size: 12px;
+  }
+
+  .risk-history-table td {
+    padding: 12px 10px;
+    font-size: 12px;
+  }
+
+  .id-badge,
+  .gender-badge,
+  .yes-no-badge {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+
+  .risk-badge {
+    font-size: 11px;
+    padding: 5px 10px;
+    min-width: 70px;
+  }
+
+  .score-value {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .pdf-download-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .table-footer {
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .record-count {
+    font-size: 13px;
+  }
+}
+
+/* Responsive Design - Small Mobile */
+@media (max-width: 480px) {
+  .risk-history-table {
+    min-width: 800px;
+  }
+
+  .risk-history-table th {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+
+  .risk-history-table td {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+
+  .page-title {
+    font-size: 22px;
+  }
+
+  .page-title::before {
+    font-size: 26px;
+  }
+
+  .page-subtitle {
+    font-size: 12px;
+  }
+
+  .id-badge,
+  .gender-badge,
+  .yes-no-badge,
+  .risk-badge {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .risk-badge {
+    min-width: 60px;
+  }
+
+  .score-value {
+    font-size: 11px;
+  }
+
+  .pdf-download-btn {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .empty-icon {
+    font-size: 44px;
+  }
+
+  .empty-text {
+    font-size: 16px;
+  }
+
+  .empty-subtext {
+    font-size: 13px;
+  }
+}
